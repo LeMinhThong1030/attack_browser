@@ -1,5 +1,5 @@
 ## MITRE ATT&CK Technique Browser
-An offline on terminal browser for the MITRE ATT&CK Enterprise dataset. It reads STIX 2.1 Json with Python's json module, also use NumPy and Mathplotlib for the plots.
+An offline on-terminal browser for the MITRE ATT&CK Enterprise dataset. It reads STIX 2.1 Json with Python's json module, also use NumPy and Mathplotlib for the plots.
 
 This is a first year CSE project for Introduction to Programming class, lectured by Dr. Tam. 
 

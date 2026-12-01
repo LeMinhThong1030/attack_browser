@@ -42,7 +42,9 @@ This is a first year CSE project for Introduction to Programming class, lectured
 
 ## Team Split:
 **Input requirements**: the frozen dataset, loading the JSON, ignoring revoked/deprecated objects, handling missing fields, and the version shown in every output.
+
 **Processing requirements**: extracting the technique fields, the indexes (ID, keyword, platform, tactic), resolving relationships by object ID, and the counts and multi-tactic detection.
+
 **Output requirements**: the CLI browser, the CSV, the three plots, the data-model note and the 20-technique cross-check, ending on a slide that ticks off each requirement.
 
 ## Technical Split:

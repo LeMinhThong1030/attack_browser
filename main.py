@@ -30,13 +30,13 @@ def main():
 
         if choice == "1":
             # TODO: ask for an ID, print details() or a "not found" message
-            id = input("> ").strip()
+            id = input("Enter the ID:  ").strip()
 
             found = False
             for tech in techniques:
-                if tech.external_id == id:
+                if id in tech.external_id:
                     found = True
-                    print(f"ID: {tech.id}\nName: {tech.name}\nDescription: {tech.summary}\n")
+                    print(f"ID: {tech.external_id}\nName: {tech.name}\nDescription: {tech.summary}\n")
             if not found:
                 print("Not found.\n")
 
@@ -56,7 +56,8 @@ def main():
         
          # TODO: ask keyword, platform, tactic; print each short_line() and the count
         elif choice == "3":
-            print("1. CSV\n"
+            print(
+                "1. CSV\n"
                 "2. Technique by Tactics\n"
                 "2. Technique by Platforms\n" 
                 "3. Multi-tactics Techniques\n")

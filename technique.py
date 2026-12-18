@@ -1,7 +1,7 @@
 import tactic
 from header import objects, isActive
 
-#Sub-function to getTechnique(), get relationship type by technique ID
+#Sub-function to getTechniques(), get relationship type by technique ID
 def getRelationship(id):
     for obj in objects:
         if obj.get("type") == "relationship" and isActive(obj):
@@ -23,7 +23,7 @@ def idSplit(id):
     return ((prefix, postfix))
     
 # Return a list of dictionary of technique
-def getTechnique():
+def getTechniques():
     techniques = []
     for obj in objects:
         # Create a technique of object for every iteration

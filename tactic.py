@@ -1,6 +1,16 @@
 from header import objects, isActive
 import matrix
 
+def getDisplayName(short_name):
+    tactics = getTactics()
+    if '-' in short_name or short_name.islower():
+        for tac in tactics:
+            if tac.short_name == short_name:
+                return tac.name
+    else:
+        return short_name
+    return ""
+
 # Return a list of tuple by the format (parentId, externalId, name) of each tactic
 def getTactics():
     tactics = []

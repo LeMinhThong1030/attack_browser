@@ -1,4 +1,4 @@
-import tactic
+from tactic import getDisplayName, getTactics
 import technique
 from header import objects, isActive, OUT_FILE
 import os
@@ -76,18 +76,18 @@ def exportTechniquesCSV(outPath=OUT_FILE) -> tuple[str, dict]:
 
 def plotTechniquesByTactic(outPath=OUT_FILE):
     techniques = technique.getTechniques()
-    tactics = tactic.getTactics()
+    tactics = getTactics()
 
     # Order key by matrix ref
     tacticCounts = {}
     for tac in tactics:
-        if not tacticCounts.get(tac.short_name):
-            tacticCounts[tac.short_name] = 0
+        if not tacticCounts.get(getDisplayName(tac.short_name)):
+            tacticCounts[getDisplayName(tac.short_name)] = 0
 
     # Track count of the times a tactic appears
     for tech in techniques:
         for tac in tech.tactics:
-            tacticCounts[tac] += 1
+            tacticCounts[getDisplayName(tac)] += 1
 
     names = [key for key in tacticCounts]
     values = np.array([tacticCounts[name] for name in names])

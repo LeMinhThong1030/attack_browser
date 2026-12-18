@@ -5,6 +5,7 @@ techniques = technique.getTechniques()
 
 def searchTechniques(keyword, platform, tactic):
     found_keyword, found_platform, found_tactic = False, False, False
+    found_any = False
     for tech in techniques:
         if keyword:
             if keyword in tech.name.lower():
@@ -17,18 +18,22 @@ def searchTechniques(keyword, platform, tactic):
                 found_tactic = True
 
         if found_keyword or found_platform or found_tactic:
+            found_any = True
             print(f"Name: {tech.name}\n"
                   f"ID: {tech.external_id}\n"
                   f"Platforms: {tech.platforms}\n"
-                  f"Tactics: {tech.tactics}\n\n")    
+                  f"Tactics: {tech.tactics}\n")    
         found_keyword = False
         found_platform = False
         found_tactic = False
 
+    if not found_any:
+        print("\nNot found.")
+        return False
             
 def main():
     while True:
-        print("Enterprise ATT&CK v20.1 (modified: 2026-11-05T15:11:27.678Z)")
+        print("\nEnterprise ATT&CK v20.1 (modified: 2026-11-05T15:11:27.678Z)")
         print("1) Show technique by ID")
         print("2) Search (keyword / platform / tactic)")
         print("3) Generate report (CSV, counts, plots)")
@@ -45,22 +50,19 @@ def main():
                     found = True
                     print(f"ID: {tech.external_id}\nName: {tech.name}\nDescription: {tech.summary}\n")
             if not found:
-                print("Not found.\n")
+                print("\nNot found.")
 
         elif choice == "2":
             #Prompt for search keys
-            print("Press enter to leave a blank.\n")
+            print("Press enter to leave a blank.")
             keyword = input("Keyword: ").lower().strip() or ""
             platform = input("Platform: ").strip() or ""
             tactic = input("Tactic: ").strip() or ""
-            print("\n")
         
             # If no fields are entered, exit.
-            if not keyword and not platform and not tactic:
-                return 0
-            
-            searchTechniques(keyword, platform, tactic)
-        
+            if not searchTechniques(keyword,platform, tactic):
+                continue
+                    
          # TODO: ask keyword, platform, tactic; print each short_line() and the count
         elif choice == "3":
             print(
@@ -78,6 +80,8 @@ def main():
                 report.plotTechniquesByPlatform()
             elif graph == 4:
                 report.plotMultitacticsTechniques()
+            else:
+                print("Please enter 1, 2, 3, or 4")
 
         elif choice == "0":
             break

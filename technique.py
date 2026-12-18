@@ -1,9 +1,8 @@
-import attackData
+import tactic
 import os
 import json
 
 DATA_FILE = os.path.join(os.path.dirname(__file__), "data", "enterprise-attack-20.1.json")
-OUT_FILE = os.path.join(os.path.dirname(__file__), "out")
 
 with open(file=DATA_FILE, mode="r", encoding="utf-8") as f:
     objects = json.load(f).get("objects", [])
@@ -41,28 +40,22 @@ def is_active(obj):
 def getTechnique():
     techniques = []
     for obj in objects:
+        tech = Technique()
         if obj.get("type") == "attack-pattern" and is_active(obj):
-            id = obj.get("id")
-            externalId = obj.get("external_references")[0].get("external_id")
-            name = obj.get("name")
-            summary = make_summary(obj.get("description"))
-            tactics = obj.get("kill_chain_phases", [])
-            platforms = obj.get("x_mitre_platforms", [])
+            tech.id = obj.get("id")
+            tech.external_id = obj.get("external_references")[0].get("external_id")
+            tech.name = obj.get("name")
+            tech.summary = make_summary(obj.get("description"))
+            tech.tactics = [name["phase_name"] for name in obj.get("kill_chain_phases")]
+            tech.platforms = obj.get("x_mitre_platforms", [])
+            tech.relationship = getRelationship(tech.id)
 
             # Create a list of dictionary of each technique
-            techniques.append(dict(id=id, external_id=externalId, name=name, summary=summary, tactics=tactics, platforms=platforms, relationship=getRelationship(id)))
+            techniques.append(tech)
     return techniques
 
-tech = getTechnique()
-
-def printTech():
-    for t in tech:
-        print(t)
-
-
-techniques = getTechnique()
 class Technique():
-    def __init__(self, id, name, summary, platforms, relationship):
+    def __init__(self, id="unknown", name="unknown", summary="unknown", tactics=[], platforms=[], relationship="unknown"):
         self.id = id
         self.name = name
         self.summary = summary

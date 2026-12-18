@@ -14,3 +14,10 @@
     Add screenshot of the topc as req.png
 
     *All attributes are accessible through their dictionary key.
+
+23/12/18
+    Change attackData.py -> tactic.py
+        add class Tactic to track each tactic objects instead of using a list of dictionary
+        tactics list is now sorted by refs by default upon calling getTactics()
+    Change getTechnique() so that it is now return a list of technique objects rather than a list of dictionary
+    Add report.py for generating report

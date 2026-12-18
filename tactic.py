@@ -15,13 +15,16 @@ def is_active(obj: dict) -> bool:
 # Return a list of tuple by the format (parentId, externalId, name) of each tactic
 def getTactics():
     tactics = []
+    
     for obj in objects:
+        tactic = Tactic()
         if obj.get("type") == "x-mitre-tactic" and is_active(obj):
-            id = obj.get("id", "unknown")
-            externalId = obj.get("external_references")[0].get("external_id")
-            name = obj.get("name", "unknown")
-            shortName = obj.get("x_mitre_shortname")
-            tactics.append(dict(id=id, external_id=externalId, name=name, short_name=shortName))
+            tactic.id = obj.get("id")
+            tactic.external_id = obj.get("external_references")[0].get("external_id")
+            tactic.name = obj.get("name")
+            tactic.short_name = obj.get("x_mitre_shortname")
+            tactics.append(tactic)
+    tactics = sortByRefs(tactics)
     return tactics
 
 # Get tactics order by IDs
@@ -33,17 +36,22 @@ def getMatrix():
                 tactic_refs.append(ele)
     return tactic_refs
 
-def sortByRefs(tactics):
+def sortByRefs(tactics: list) -> list:
     sortedTactics = []
     refs = getMatrix()
     for ref in refs:
         for tactic in tactics:
-            if tactic["id"] == ref:
+            if tactic.id == ref:
                 sortedTactics.append(tactic)
     return sortedTactics
 
 
 """Link techniques with tactics by comparing techinques' kill-chain-phase and tactics' short-name"""
-tactics = sortByRefs(getTactics())
-class AttackData:
-    pass
+
+
+class Tactic:
+    def __init__(self, id="unknown", externalId="unknown", name="unknown", shortName="unknown"):
+        self.id = id
+        self.external_id = externalId
+        self.name = name
+        self.short_name = shortName

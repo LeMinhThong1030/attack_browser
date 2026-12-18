@@ -1,12 +1,5 @@
 import tactic
-import os
-import json
-
-DATA_FILE = os.path.join(os.path.dirname(__file__), "data", "enterprise-attack-20.1.json")
-
-with open(file=DATA_FILE, mode="r", encoding="utf-8") as f:
-    objects = json.load(f).get("objects", [])
-
+from settings import *
 
 #Sub-function to getTechnique(), get relationship type by technique ID
 def getRelationship(id):
@@ -40,8 +33,11 @@ def is_active(obj):
 def getTechnique():
     techniques = []
     for obj in objects:
+        # Create a technique of object for every iteration
         tech = Technique()
         if obj.get("type") == "attack-pattern" and is_active(obj):
+
+            # Get technique information
             tech.id = obj.get("id")
             tech.external_id = obj.get("external_references")[0].get("external_id")
             tech.name = obj.get("name")
@@ -50,8 +46,9 @@ def getTechnique():
             tech.platforms = obj.get("x_mitre_platforms", [])
             tech.relationship = getRelationship(tech.id)
 
-            # Create a list of dictionary of each technique
+            # Assign the technique to a list
             techniques.append(tech)
+    # Return a list of all technique objects
     return techniques
 
 class Technique():

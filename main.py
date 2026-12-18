@@ -19,7 +19,7 @@ def searchTechniques(keyword, platform, tactic):
 
         if found_keyword or found_platform or found_tactic:
             found_any = True
-            print(f"Name: {tech.name}\n"
+            print(f"\nName: {tech.name}\n"
                   f"ID: {tech.external_id}\n"
                   f"Platforms: {tech.platforms}\n"
                   f"Tactics: {tech.tactics}\n")    

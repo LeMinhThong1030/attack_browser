@@ -13,7 +13,10 @@ def getTactics():
             tactic.name = obj.get("name")
             tactic.short_name = obj.get("x_mitre_shortname")
             tactics.append(tactic)
+
+    #Sort tactics by matrix order
     tactics = sortByRefs(tactics)
+    
     return tactics
 
 def sortByRefs(tactics: list) -> list:

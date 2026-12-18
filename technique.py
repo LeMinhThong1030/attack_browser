@@ -56,6 +56,7 @@ class Technique():
         self.id = id
         self.name = name
         self.summary = summary
+        self.tactics = tactics
         self.platforms = platforms
         self.relationship = relationship
 

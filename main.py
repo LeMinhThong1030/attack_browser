@@ -3,21 +3,28 @@ import report
 
 techniques = technique.getTechniques()
 
-def searchTechniques(keyword="", platforms="", tactics=""):
-    found_keyword, found_platforms, found_tactics = False, False, False
+def searchTechniques(keyword, platform, tactic):
+    found_keyword, found_platform, found_tactic = False, False, False
     for tech in techniques:
-        if keyword in tech.external_id:
-            found_keyword = True
-        if platforms in tech.platforms:
-            found_platforms = True
-        if tactics in tech.tactics:
-            found_tactics = True
+        if keyword:
+            if keyword in tech.external_id:
+                found_keyword = True
+        for plat in tech.platforms:
+            if plat == platform:
+                found_platform = True
+        for tac in tech.tactics:
+            if tac == tactic:
+                found_tactic = True
 
-        if found_keyword or found_platforms or found_tactics:
+        if found_keyword or found_platform or found_tactic:
             print(f"Name: {tech.name}\n"
                   f"ID: {tech.external_id}\n"
                   f"Platforms: {tech.platforms}\n"
                   f"Tactics: {tech.tactics}\n\n")    
+        found_keyword = False
+        found_platform = False
+        found_tactic = False
+
             
 def main():
     while True:

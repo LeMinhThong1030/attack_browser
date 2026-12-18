@@ -7,7 +7,7 @@ def searchTechniques(keyword, platform, tactic):
     found_keyword, found_platform, found_tactic = False, False, False
     for tech in techniques:
         if keyword:
-            if keyword in tech.external_id:
+            if keyword in tech.name.lower():
                 found_keyword = True
         for plat in tech.platforms:
             if plat == platform:
@@ -50,7 +50,7 @@ def main():
         elif choice == "2":
             #Prompt for search keys
             print("Press enter to leave a blank.\n")
-            keyword = input("Keyword: ").strip() or ""
+            keyword = input("Keyword: ").lower().strip() or ""
             platform = input("Platform: ").strip() or ""
             tactic = input("Tactic: ").strip() or ""
             print("\n")
@@ -66,8 +66,8 @@ def main():
             print(
                 "1. CSV\n"
                 "2. Technique by Tactics\n"
-                "2. Technique by Platforms\n" 
-                "3. Multi-tactics Techniques\n")
+                "3. Technique by Platforms\n" 
+                "4. Multi-tactics Techniques\n")
             graph = int(input("> ").strip())
 
             if graph == 1:

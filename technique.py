@@ -1,10 +1,10 @@
 import tactic
-from header import *
+from header import objects, isActive
 
 #Sub-function to getTechnique(), get relationship type by technique ID
 def getRelationship(id):
     for obj in objects:
-        if obj.get("type") == "relationship" and is_active(obj):
+        if obj.get("type") == "relationship" and isActive(obj):
             if id == obj.get("target_ref"):
                 return obj.get("relationship_type")
 
@@ -22,20 +22,13 @@ def idSplit(id):
     prefix, postfix = id.split('.', 1)
     return ((prefix, postfix))
     
-# Search technique by their ID
-def searchById(id):
-    pass
-# Check if the data is revoked or deprecated.
-def is_active(obj):
-    return not obj.get("revoked", False) and not obj.get("deprecated", False)
-
 # Return a list of dictionary of technique
 def getTechnique():
     techniques = []
     for obj in objects:
         # Create a technique of object for every iteration
         tech = Technique()
-        if obj.get("type") == "attack-pattern" and is_active(obj):
+        if obj.get("type") == "attack-pattern" and isActive(obj):
 
             # Get technique information
             tech.id = obj.get("id")
@@ -46,19 +39,38 @@ def getTechnique():
             tech.platforms = obj.get("x_mitre_platforms", [])
             tech.relationship = getRelationship(tech.id)
 
+            # Get technique metadata
+            tech.modified = obj.get("modified")
+            tech.version = obj.get("x_mitre_version")
+
             # Assign the technique to a list
             techniques.append(tech)
-    # Return a list of all technique objects
+
+    # Sort by external id so that parent id and sub id go together
+    techniques.sort(key=lambda tech: tech.external_id)
+
+    # Return list of sorted technique objects
     return techniques
 
 class Technique():
-    def __init__(self, id="unknown", name="unknown", summary="unknown", tactics=[], platforms=[], relationship="unknown"):
+    def __init__(
+            self, 
+            id="unknown", 
+            name="unknown", 
+            summary="unknown", 
+            tactics=[], 
+            platforms=[], 
+            relationship="unknown",
+            modified = "unknown",
+            version = "unknown"):
         self.id = id
         self.name = name
         self.summary = summary
         self.tactics = tactics
         self.platforms = platforms
         self.relationship = relationship
+        self.modified = modified
+        self.version = version
 
 
     

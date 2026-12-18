@@ -1,14 +1,13 @@
 import tactic
 import technique
-from header import *
+import report
 
 def main():
-    tactics = tactic.getTactics()
-    for tac in tactics:
-        print(f"{tac.external_id}: {tac.name}")
+    # Enter command-line browser here
+    # tech = technique.getTechnique()
+    # for t in tech:
+    #     print(f"{t.external_id}: {t.name}")
+    report.exportTechniquesCSV()
 
-    techniques = technique.getTechnique()
-    for tech in techniques:
-        print(f"{tech.external_id}: {tech.tactics}")
 if __name__ == "__main__":
     main()

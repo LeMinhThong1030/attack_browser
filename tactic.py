@@ -1,4 +1,4 @@
-from header import *
+from header import objects, isActive
 import matrix
 import technique
 
@@ -7,7 +7,7 @@ def getTactics():
     tactics = []
     for obj in objects:
         tactic = Tactic()
-        if obj.get("type") == "x-mitre-tactic" and is_active(obj):
+        if obj.get("type") == "x-mitre-tactic" and isActive(obj):
             tactic.id = obj.get("id")
             tactic.external_id = obj.get("external_references")[0].get("external_id")
             tactic.name = obj.get("name")

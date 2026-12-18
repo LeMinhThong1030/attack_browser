@@ -15,12 +15,15 @@ Minimum functional requirements
 relationships.
 -Build searchable indexes by technique ID, name keyword, platform and tactic.
 -Resolve relationships using object IDs rather than relying on file order.
--Generate counts by tactic/platform and identify techniques associated with multiple tactics. Gracefully handle missing optional fields.
+-Generate counts by tactic/platform and identify techniques associated with multiple tactics. 
+-Gracefully handle missing optional fields.
 -Display dataset version/date information in every generated report.
 
 Required outputs and validation
 -Offline command-line browser or report generator, normalized technique CSV and at least three plots.
 -A data-model note explaining the object/relationship fields used.
--Manual cross-check of at least 20 techniques against the official ATT&CK website or JSON. Scope / safety boundary: This is knowledge-base parsing only; no offensive implementation or exploit code is required.
+-Manual cross-check of at least 20 techniques against the official ATT&CK website or JSON. 
+
+Scope / safety boundary: This is knowledge-base parsing only; no offensive implementation or exploit code is required.
 
 Suggested team split: Dataset/version setup; JSON parser, relationship/index logic; validation/reporting.

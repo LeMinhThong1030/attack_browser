@@ -36,7 +36,7 @@ def main():
             for tech in techniques:
                 if tech.external_id == id:
                     found = True
-                    print("fID: {tech.id}\nName: {tech.name}\nDescription: {summary}\n")
+                    print(f"ID: {tech.id}\nName: {tech.name}\nDescription: {tech.summary}\n")
             if not found:
                 print("Not found.\n")
 
@@ -75,7 +75,6 @@ def main():
             break
         else:
             print("Please type 1, 2, 3 or 0.")
-    # Enter command-line browser here
     
 
 if __name__ == "__main__":

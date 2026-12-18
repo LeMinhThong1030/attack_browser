@@ -1,6 +1,6 @@
 import tactic
 import technique
-from settings import *
+from header import *
 
 def main():
     tactics = tactic.getTactics()

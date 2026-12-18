@@ -1,5 +1,5 @@
 import tactic
-from settings import *
+from header import *
 
 #Sub-function to getTechnique(), get relationship type by technique ID
 def getRelationship(id):

@@ -1,4 +1,4 @@
-from settings import objects, is_active
+from header import objects, is_active
 
 # Get tactics order by IDs
 def getMatrix():

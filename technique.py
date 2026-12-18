@@ -1,4 +1,3 @@
-import tactic
 from header import objects, isActive
 
 #Sub-function to getTechniques(), get relationship type by technique ID

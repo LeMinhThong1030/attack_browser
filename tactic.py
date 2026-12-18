@@ -1,6 +1,5 @@
 from header import objects, isActive
 import matrix
-import technique
 
 # Return a list of tuple by the format (parentId, externalId, name) of each tactic
 def getTactics():

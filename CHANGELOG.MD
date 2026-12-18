@@ -35,3 +35,6 @@
     Add plotTechniquesByTactics() to generate # of techniques per tactics.
     Add plotTechniquesByPlatforms() to generate # of techiques per platforms.
     Add plotMultitacticsTechniques() to generate # of techinques being a sub set of one or more tactics.
+
+#5
+    Finished command line browser

@@ -1,13 +1,82 @@
-import tactic
 import technique
 import report
 
+techniques = technique.getTechniques()
+
+def searchTechniques(keyword="", platforms="", tactics=""):
+    found_keyword, found_platforms, found_tactics = False, False, False
+    for tech in techniques:
+        if keyword in tech.external_id:
+            found_keyword = True
+        if platforms in tech.platforms:
+            found_platforms = True
+        if tactics in tech.tactics:
+            found_tactics = True
+
+        if found_keyword or found_platforms or found_tactics:
+            print(f"Name: {tech.name}\n"
+                  f"ID: {tech.external_id}\n"
+                  f"Platforms: {tech.platforms}\n"
+                  f"Tactics: {tech.tactics}\n\n")    
+            
 def main():
+    while True:
+        print("Enterprise ATT&CK v20.1 (modified: 2026-11-05T15:11:27.678Z)")
+        print("1) Show technique by ID")
+        print("2) Search (keyword / platform / tactic)")
+        print("3) Generate report (CSV, counts, plots)")
+        print("0) Quit")
+        choice = input("> ").strip()
+
+        if choice == "1":
+            # TODO: ask for an ID, print details() or a "not found" message
+            id = input("> ").strip()
+
+            found = False
+            for tech in techniques:
+                if tech.external_id == id:
+                    found = True
+                    print("fID: {tech.id}\nName: {tech.name}\nDescription: {summary}\n")
+            if not found:
+                print("Not found.\n")
+
+        elif choice == "2":
+            #Prompt for search keys
+            print("Press enter to leave a blank.\n")
+            keyword = input("Keyword: ").strip() or ""
+            platform = input("Platform: ").strip() or ""
+            tactic = input("Tactic: ").strip() or ""
+            print("\n")
+        
+            # If no fields are entered, exit.
+            if not keyword and not platform and not tactic:
+                return 0
+            
+            searchTechniques(keyword, platform, tactic)
+        
+         # TODO: ask keyword, platform, tactic; print each short_line() and the count
+        elif choice == "3":
+            print("1. CSV\n"
+                "2. Technique by Tactics\n"
+                "2. Technique by Platforms\n" 
+                "3. Multi-tactics Techniques\n")
+            graph = int(input("> ").strip())
+
+            if graph == 1:
+                report.exportTechniquesCSV()
+            elif graph == 2:
+                report.plotTechniquesByTactic()
+            elif graph == 3:
+                report.plotTechniquesByPlatform()
+            elif graph == 4:
+                report.plotMultitacticsTechniques()
+
+        elif choice == "0":
+            break
+        else:
+            print("Please type 1, 2, 3 or 0.")
     # Enter command-line browser here
-    report.exportTechniquesCSV()
-    report.plotTechniquesByTactic()
-    report.plotTechniquesByPlatform()
-    report.plotMultitacticsTechniques()
+    
 
 if __name__ == "__main__":
     main()

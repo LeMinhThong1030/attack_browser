@@ -1,6 +1,6 @@
 from tactic import getDisplayName, getTactics
 import technique
-from header import objects, isActive, OUT_FILE
+from __init__ import objects, isActive, OUT_FILE
 import os
 import csv
 

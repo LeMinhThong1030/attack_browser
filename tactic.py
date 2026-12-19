@@ -1,4 +1,4 @@
-from header import objects, isActive
+from __init__ import objects, isActive
 import matrix
 
 def getDisplayName(short_name):

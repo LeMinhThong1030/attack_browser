@@ -1,4 +1,4 @@
-from header import objects, isActive
+from __init__ import objects, isActive
 
 #Sub-function to getTechniques(), get relationship type by technique ID
 def getRelationship(id):

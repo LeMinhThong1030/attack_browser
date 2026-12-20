@@ -33,13 +33,13 @@ def sortByRefs(tactics: list) -> list:
     return sortedTactics
 
 def getDisplayName(short_name):
-    tacPath = os.path.join(ROOT_DIR, "tactics.json")
+    tacPath = os.path.join(ROOT_DIR, "data", "tactics.json")
     with open(tacPath, "r", encoding="utf-8") as f:
         tactics = json.load(f).get("tactics", [])
     if '-' in short_name or short_name.islower():
         for tac in tactics:
-            if tac.short_name == short_name:
-                return tac.name
+            if tac["short_name"] == short_name:
+                return tac["name"]
     else:
         return short_name
 
@@ -96,9 +96,9 @@ def buildRelationshipIndex(objects: list[dict]) -> dict[str, set[str]]:
             continue
 
         if obj.get("source_ref"):
-            index[obj["source_ref"]] = set(rel_type)
+            index.setdefault(obj["source_ref"], set()).add(rel_type)
         if obj.get("target_ref"):
-            index[obj["target_ref"]] = set(rel_type)
+            index.setdefault(obj["target_ref"], set()).add(rel_type)
     return index
 
 # Remove citation from description

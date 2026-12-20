@@ -20,7 +20,7 @@ with open(tacPath, "r", encoding="utf-8") as f:
     tactics = json.load(f).get("tactics")
 
 # Get name, version and modified date of the collection
-def getCollectionMetadata() -> dict:
+def getCollectionMetadata(objects: list) -> dict:
     """Extract dataset name, version, and modified date from STIX objects."""
     for obj in objects:
         if obj.get("type") == "x-mitre-collection" and isActive(obj):
@@ -116,7 +116,7 @@ def plotTechniquesByTactic(outPath=OUT_FILE):
     ax.set_xlabel("Number of Active Techniques")
     ax.set_title(
         "Active ATT&CK Techniques by Tactic\n" + 
-        formatSubtitle(getCollectionMetadata()),
+        formatSubtitle(getCollectionMetadata(objects)),
         fontsize=12,
         fontweight="bold",
         pad=10
@@ -184,7 +184,7 @@ def plotTechniquesByPlatform(outPath=OUT_FILE):
     ax.set_xlabel("Number of Active Techniques")
     ax.set_title(
         "Active ATT&CK Techniques by Platform\n" + 
-        formatSubtitle(getCollectionMetadata()),
+        formatSubtitle(getCollectionMetadata(objects)),
         fontsize=12,
         fontweight="bold",
         pad=10
@@ -248,7 +248,7 @@ def plotMultitacticsTechniques(outPath=OUT_FILE):
     ax.set_ylabel("Number of Active Techniques")
     ax.set_title(
         "Techniques by Number of Associated Tactics\n"
-        + formatSubtitle(getCollectionMetadata()),
+        + formatSubtitle(getCollectionMetadata(objects)),
         fontsize=12,
         fontweight="bold",
         pad=10,

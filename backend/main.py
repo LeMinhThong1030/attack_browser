@@ -1,5 +1,5 @@
 from backend.attackData import exportTechniquesJson, exportTacticsJson
-from backend.__init__ import ROOT_DIR
+from backend.__init__ import ROOT_DIR, objects
 import os
 import json
 
@@ -23,7 +23,7 @@ def searchTechniques(keyword, platform, tactic):
             if tac == tactic:
                 found_tactic = True
 
-        if found_keyword or found_platform or found_tactic:
+        if found_keyword and found_platform and found_tactic:
             found_any = True
             print(f"\nName: {tech["name"]}\n"
                   f"ID: {tech["external_id"]}\n"
@@ -38,9 +38,11 @@ def searchTechniques(keyword, platform, tactic):
         return False
             
 def main():
-
+    import backend.report as report
+    from report import getCollectionMetadata
+    metadata = getCollectionMetadata(objects)
     while True:
-        print("\nEnterprise ATT&CK v20.1 (modified: 2026-11-05T15:11:27.678Z)")
+        print(f"\n{metadata["name"]} v{metadata["version"]} (modified: {metadata["modified"]})")
         print("1) Show technique by ID")
         print("2) Search (keyword / platform / tactic)")
         print("3) Generate report (CSV, counts, plots)")
@@ -70,7 +72,6 @@ def main():
                 continue
                     
         elif choice == "3":
-            import backend.report as report
             print(
                 "1. CSV\n"
                 "2. Technique by Tactics\n"

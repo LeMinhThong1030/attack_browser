@@ -15,7 +15,7 @@
 
     *All attributes are accessible through their dictionary key.
 
-23/12/18
+26/12/18
 #1
     Change attackData.py -> tactic.py
         add class Tactic to track each tactic objects instead of using a list of dictionary
@@ -37,4 +37,8 @@
     Add plotMultitacticsTechniques() to generate # of techinques being a sub set of one or more tactics.
 
 #5
-    Finished command line browser
+    Finished command line browser.
+
+
+26/12/20
+    Refactoring and update class structure to Dataclass

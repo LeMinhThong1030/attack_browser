@@ -1,28 +1,35 @@
-import technique
-import report
+from backend.attackData import exportTechniquesJson, exportTacticsJson
+from backend.__init__ import ROOT_DIR
+import backend.report as report
+import os
+import json
 
-techniques = technique.getTechniques()
+exportTechniquesJson()
+exportTechniquesJson()
+techPath = os.path.join(ROOT_DIR, "data", "techniques.json")
+with open(techPath, "r", encoding="utf-8") as f:
+    techniques = json.load(f).get("techniques")
 
 def searchTechniques(keyword, platform, tactic):
     found_keyword, found_platform, found_tactic = False, False, False
     found_any = False
     for tech in techniques:
         if keyword:
-            if keyword in tech.name.lower():
+            if keyword in tech["name"].lower():
                 found_keyword = True
-        for plat in tech.platforms:
+        for plat in tech["platforms"]:
             if plat == platform:
                 found_platform = True
-        for tac in tech.tactics:
+        for tac in tech["tactics"]:
             if tac == tactic:
                 found_tactic = True
 
         if found_keyword or found_platform or found_tactic:
             found_any = True
-            print(f"\nName: {tech.name}\n"
-                  f"ID: {tech.external_id}\n"
-                  f"Platforms: {tech.platforms}\n"
-                  f"Tactics: {tech.tactics}\n")    
+            print(f"\nName: {tech["name"]}\n"
+                  f"ID: {tech["external_id"]}\n"
+                  f"Platforms: {tech["platforms"]}\n"
+                  f"Tactics: {tech["tactics"]}\n")    
         found_keyword = False
         found_platform = False
         found_tactic = False
@@ -32,6 +39,7 @@ def searchTechniques(keyword, platform, tactic):
         return False
             
 def main():
+
     while True:
         print("\nEnterprise ATT&CK v20.1 (modified: 2026-11-05T15:11:27.678Z)")
         print("1) Show technique by ID")
@@ -41,14 +49,13 @@ def main():
         choice = input("> ").strip()
 
         if choice == "1":
-            # TODO: ask for an ID, print details() or a "not found" message
             id = input("Enter the ID:  ").strip()
 
             found = False
             for tech in techniques:
-                if id in tech.external_id:
+                if id in tech["external_id"]:
                     found = True
-                    print(f"ID: {tech.external_id}\nName: {tech.name}\nDescription: {tech.summary}\n")
+                    print(f"ID: {tech["external_id"]}\nName: {tech["name"]}\nDescription: {tech["summary"]}\n")
             if not found:
                 print("\nNot found.")
 
@@ -60,10 +67,9 @@ def main():
             tactic = input("Tactic: ").strip() or ""
         
             # If no fields are entered, exit.
-            if not searchTechniques(keyword,platform, tactic):
+            if not searchTechniques(keyword, platform, tactic):
                 continue
                     
-         # TODO: ask keyword, platform, tactic; print each short_line() and the count
         elif choice == "3":
             print(
                 "1. CSV\n"
@@ -88,6 +94,6 @@ def main():
         else:
             print("Please type 1, 2, 3 or 0.")
     
-
+    
 if __name__ == "__main__":
     main()

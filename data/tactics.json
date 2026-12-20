@@ -1,0 +1,94 @@
+{
+  "tactics": [
+    {
+      "id": "x-mitre-tactic--daa4cbb1-b4f4-4723-a824-7f1efd6e0592",
+      "external_id": "TA0043",
+      "name": "Reconnaissance",
+      "short_name": "reconnaissance"
+    },
+    {
+      "id": "x-mitre-tactic--d679bca2-e57d-4935-8650-8031c87a4400",
+      "external_id": "TA0042",
+      "name": "Resource Development",
+      "short_name": "resource-development"
+    },
+    {
+      "id": "x-mitre-tactic--ffd5bcee-6e16-4dd2-8eca-7b3beedf33ca",
+      "external_id": "TA0001",
+      "name": "Initial Access",
+      "short_name": "initial-access"
+    },
+    {
+      "id": "x-mitre-tactic--4ca45d45-df4d-4613-8980-bac22d278fa5",
+      "external_id": "TA0002",
+      "name": "Execution",
+      "short_name": "execution"
+    },
+    {
+      "id": "x-mitre-tactic--5bc1d813-693e-4823-9961-abf9af4b0e92",
+      "external_id": "TA0003",
+      "name": "Persistence",
+      "short_name": "persistence"
+    },
+    {
+      "id": "x-mitre-tactic--5e29b093-294e-49e9-a803-dab3d73b77dd",
+      "external_id": "TA0004",
+      "name": "Privilege Escalation",
+      "short_name": "privilege-escalation"
+    },
+    {
+      "id": "x-mitre-tactic--78b23412-0651-46d7-a540-170a1ce8bd5a",
+      "external_id": "TA0005",
+      "name": "Stealth",
+      "short_name": "stealth"
+    },
+    {
+      "id": "x-mitre-tactic--43c49635-f2fa-44f2-92b9-0ee980bbf4ef",
+      "external_id": "TA0112",
+      "name": "Defense Impairment",
+      "short_name": "defense-impairment"
+    },
+    {
+      "id": "x-mitre-tactic--2558fd61-8c75-4730-94c4-11926db2a263",
+      "external_id": "TA0006",
+      "name": "Credential Access",
+      "short_name": "credential-access"
+    },
+    {
+      "id": "x-mitre-tactic--c17c5845-175e-4421-9713-829d0573dbc9",
+      "external_id": "TA0007",
+      "name": "Discovery",
+      "short_name": "discovery"
+    },
+    {
+      "id": "x-mitre-tactic--7141578b-e50b-4dcc-bfa4-08a8dd689e9e",
+      "external_id": "TA0008",
+      "name": "Lateral Movement",
+      "short_name": "lateral-movement"
+    },
+    {
+      "id": "x-mitre-tactic--d108ce10-2419-4cf9-a774-46161d6c6cfe",
+      "external_id": "TA0009",
+      "name": "Collection",
+      "short_name": "collection"
+    },
+    {
+      "id": "x-mitre-tactic--f72804c5-f15a-449e-a5da-2eecd181f813",
+      "external_id": "TA0011",
+      "name": "Command and Control",
+      "short_name": "command-and-control"
+    },
+    {
+      "id": "x-mitre-tactic--9a4e74ab-5008-408c-84bf-a10dfbc53462",
+      "external_id": "TA0010",
+      "name": "Exfiltration",
+      "short_name": "exfiltration"
+    },
+    {
+      "id": "x-mitre-tactic--5569339b-94c2-49ee-afb3-2222936582c8",
+      "external_id": "TA0040",
+      "name": "Impact",
+      "short_name": "impact"
+    }
+  ]
+}

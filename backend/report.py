@@ -1,7 +1,7 @@
-from tactic import getDisplayName, getTactics
-import technique
-from __init__ import objects, isActive, OUT_FILE
+from backend.attackData import getDisplayName, exportTacticsJson, exportTechniquesJson
+from backend.__init__ import objects, isActive, OUT_FILE, ROOT_DIR
 import os
+import json
 import csv
 
 import matplotlib
@@ -10,6 +10,14 @@ import numpy as np
 
 # Use raster (pixel) image (.png) by Anti-Grain Geometry
 matplotlib.use("Agg")
+
+techPath = os.path.join(ROOT_DIR, "data", "techniques.json")
+with open(techPath, "r", encoding="utf-8") as f:
+    techniques = json.load(f).get("techniques")
+
+tacPath = os.path.join(ROOT_DIR, "data", "tactics.json")
+with open(tacPath, "r", encoding="utf-8") as f:
+    tactics = json.load(f).get("tactics")
 
 # Get name, version and modified date of the collection
 def getCollectionMetadata() -> dict:
@@ -29,18 +37,18 @@ def formatSubtitle(metadata: dict) -> str:
 def buildTechniquesRows(techniques: list) -> list[dict]:
     # Normalize technique objects
     rows = []
-
+    
     # Extract field value for rows
     for tech in techniques:
         rows.append(
             {
-                "external_id": tech.external_id,
-                "name":  tech.name,
-                "summary": tech.summary,
-                "tactics": ", ".join(tech.tactics),
-                "platforms": "; ".join(tech.platforms),
-                "dataset_version": tech.modified,
-                "dataset_modified": tech.version,
+                "external_id": tech["external_id"],
+                "name":  tech["name"],
+                "summary": tech["summary"],
+                "tactics": ", ".join(tech["tactics"]),
+                "platforms": "; ".join(tech["platforms"]),
+                "dataset_version": tech["modified"],
+                "dataset_modified": tech["version"],
             }
         )
 
@@ -53,8 +61,6 @@ def exportTechniquesCSV(outPath=OUT_FILE) -> tuple[str, dict]:
     # Make new directory, if existed, override
     os.makedirs(outPath, exist_ok=True)
     filePath = os.path.join(OUT_FILE, "techniquesReport.csv")
-
-    techniques = technique.getTechniques()
     rows = buildTechniquesRows(techniques)
 
     fieldnames = [
@@ -75,18 +81,16 @@ def exportTechniquesCSV(outPath=OUT_FILE) -> tuple[str, dict]:
     return filePath
 
 def plotTechniquesByTactic(outPath=OUT_FILE):
-    techniques = technique.getTechniques()
-    tactics = getTactics()
 
     # Order key by matrix ref
     tacticCounts = {}
     for tac in tactics:
-        if not tacticCounts.get(getDisplayName(tac.short_name)):
-            tacticCounts[getDisplayName(tac.short_name)] = 0
+        if not tacticCounts.get(getDisplayName(tac["short_name"])):
+            tacticCounts[getDisplayName(tac["short_name"])] = 0
 
     # Track count of the times a tactic appears
     for tech in techniques:
-        for tac in tech.tactics:
+        for tac in tech["tactics"]:
             tacticCounts[getDisplayName(tac)] += 1
 
     names = [key for key in tacticCounts]
@@ -147,14 +151,12 @@ def plotTechniquesByTactic(outPath=OUT_FILE):
     return out
 
 def plotTechniquesByPlatform(outPath=OUT_FILE):
-    techniques = technique.getTechniques()
-
     # Order key by matrix ref
     platformCounts = {}
 
     # Track the number of times a platform appears
     for tech in techniques:
-        for plat in tech.platforms:
+        for plat in tech["platforms"]:
             if not platformCounts.get(plat):
                 platformCounts[plat] = 0
             platformCounts[plat] += 1
@@ -215,16 +217,14 @@ def plotTechniquesByPlatform(outPath=OUT_FILE):
     return out
 
 def plotMultitacticsTechniques(outPath=OUT_FILE):
-    techniques = technique.getTechniques()
-
     # Order key by matrix ref
     multitactics = {}
 
     # Track the number of times a platform appears
     for tech in techniques:
-        if not multitactics.get(len(tech.tactics)):
-            multitactics[len(tech.tactics)] = 0
-        multitactics[len(tech.tactics)] += 1
+        if not multitactics.get(len(tech["tactics"])):
+            multitactics[len(tech["tactics"])] = 0
+        multitactics[len(tech["tactics"])] += 1
 
 
     names = [f"{key} tactic" if key == 1 else f"{key} tactics" for key in multitactics]

@@ -16,7 +16,7 @@ This is a first year CSE project for Introduction to Programming class, lectured
 
 **Official source:** MITRE ATT&CK STIX Data | Release index
 
-**Required setup:** Python 3.11+, standard json module, NumPy/Matplotlib for summaries. No `stix2` package is required unless the instructor explicitly allows it.
+**Required setup:** Python 3.12+, standard json module, NumPy/Matplotlib for summaries. No `stix2` package is required unless the instructor explicitly allows it.
 
 **Programming scope:** JSON I/O, nested dictionaries/lists, functions, indexing, OOP, sorting/filtering and summary visualization.
 

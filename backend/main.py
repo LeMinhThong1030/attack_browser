@@ -1,11 +1,10 @@
 from backend.attackData import exportTechniquesJson, exportTacticsJson
 from backend.__init__ import ROOT_DIR
-import backend.report as report
 import os
 import json
 
 exportTechniquesJson()
-exportTechniquesJson()
+exportTacticsJson()
 techPath = os.path.join(ROOT_DIR, "data", "techniques.json")
 with open(techPath, "r", encoding="utf-8") as f:
     techniques = json.load(f).get("techniques")
@@ -71,6 +70,7 @@ def main():
                 continue
                     
         elif choice == "3":
+            import backend.report as report
             print(
                 "1. CSV\n"
                 "2. Technique by Tactics\n"

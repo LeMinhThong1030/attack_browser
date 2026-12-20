@@ -33,7 +33,9 @@ def sortByRefs(tactics: list) -> list:
     return sortedTactics
 
 def getDisplayName(short_name):
-    tactics = getTactics()
+    tacPath = os.path.join(ROOT_DIR, "tactics.json")
+    with open(tacPath, "r", encoding="utf-8") as f:
+        tactics = json.load(f).get("tactics", [])
     if '-' in short_name or short_name.islower():
         for tac in tactics:
             if tac.short_name == short_name:
@@ -83,16 +85,26 @@ class Technique():
     version: str = "unknown"
 
 #Sub-function to getTechniques(), get relationship type by technique ID
-def getRelationship(id):
+def buildRelationshipIndex(objects: list[dict]) -> dict[str, set[str]]:
+    index = {}
+    rel_type = ""
     for obj in objects:
-        if obj.get("type") == "relationship" and isActive(obj):
-            if id == obj.get("target_ref"):
-                return obj.get("relationship_type")
+        if not obj.get("type") == "relationship" or not isActive(obj):
+            continue
+        rel_type = obj.get("relationship_type")
+        if not rel_type:
+            continue
+
+        if obj.get("source_ref"):
+            index[obj["source_ref"]] = set(rel_type)
+        if obj.get("target_ref"):
+            index[obj["target_ref"]] = set(rel_type)
+    return index
 
 # Remove citation from description
 def make_summary(text: str) -> str:
     while "(Citation:" in text:
-        start = text.index("(")
+        start = text.index("(Citation:")
         end = text.index(")", start) + 1
         text = text[:start] + text[end:]
 
@@ -106,6 +118,7 @@ def idSplit(id):
 # Return a list of dictionary of technique
 def getTechniques():
     techniques = []
+    rel_index = buildRelationshipIndex(objects)
     for obj in objects:
         # Create a technique of object for every iteration
         tech = Technique()
@@ -118,7 +131,9 @@ def getTechniques():
             tech.summary = make_summary(obj.get("description"))
             tech.tactics = [name["phase_name"] for name in obj.get("kill_chain_phases")]
             tech.platforms = obj.get("x_mitre_platforms", [])
-            tech.relationship = getRelationship(tech.id)
+
+            rel_type = sorted(rel_index.get(tech.id, ()))
+            tech.relationship = rel_type
 
             # Get technique metadata
             tech.modified = obj.get("modified")

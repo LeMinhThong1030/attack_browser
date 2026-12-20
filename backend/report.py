@@ -47,8 +47,8 @@ def buildTechniquesRows(techniques: list) -> list[dict]:
                 "summary": tech["summary"],
                 "tactics": ", ".join(tech["tactics"]),
                 "platforms": "; ".join(tech["platforms"]),
-                "dataset_version": tech["modified"],
-                "dataset_modified": tech["version"],
+                "dataset_version": tech["version"],
+                "dataset_modified": tech["modified"],
             }
         )
 
@@ -60,7 +60,7 @@ def exportTechniquesCSV(outPath=OUT_FILE) -> tuple[str, dict]:
 
     # Make new directory, if existed, override
     os.makedirs(outPath, exist_ok=True)
-    filePath = os.path.join(OUT_FILE, "techniquesReport.csv")
+    filePath = os.path.join(outPath, "techniquesReport.csv")
     rows = buildTechniquesRows(techniques)
 
     fieldnames = [
@@ -183,7 +183,7 @@ def plotTechniquesByPlatform(outPath=OUT_FILE):
 
     ax.set_xlabel("Number of Active Techniques")
     ax.set_title(
-        "Active ATT&CK Techniques by Tactic\n" + 
+        "Active ATT&CK Techniques by Platform\n" + 
         formatSubtitle(getCollectionMetadata()),
         fontsize=12,
         fontweight="bold",

@@ -5,11 +5,12 @@ import json
 import csv
 
 import matplotlib
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
 # Use raster (pixel) image (.png) by Anti-Grain Geometry
-matplotlib.use("Agg")
+
 
 techPath = os.path.join(ROOT_DIR, "data", "techniques.json")
 with open(techPath, "r", encoding="utf-8") as f:
@@ -56,7 +57,7 @@ def buildTechniquesRows(techniques: list) -> list[dict]:
     rows.sort(key=lambda r: r["external_id"])
     return rows
 
-def exportTechniquesCSV(outPath=OUT_FILE) -> tuple[str, dict]:
+def exportTechniquesCSV(outPath=OUT_FILE) -> str:
 
     # Make new directory, if existed, override
     os.makedirs(outPath, exist_ok=True)

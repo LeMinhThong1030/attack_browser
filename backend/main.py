@@ -13,22 +13,15 @@ def searchTechniques(keyword, platform, tactic):
     found_keyword, found_platform, found_tactic = False, False, False
     found_any = False
     for tech in techniques:
-        if keyword:
-            if keyword in tech["name"].lower():
-                found_keyword = True
-        for plat in tech["platforms"]:
-            if plat == platform:
-                found_platform = True
-        for tac in tech["tactics"]:
-            if tac == tactic:
-                found_tactic = True
-
+        found_keyword = (not keyword) or (keyword.lower() in tech["name"].lower())
+        found_platform = (not platform) or (platform in tech["platforms"])
+        found_tactic = (not tactic) or (tactic in tech["tactics"])
         if found_keyword and found_platform and found_tactic:
             found_any = True
             print(f"\nName: {tech["name"]}\n"
-                  f"ID: {tech["external_id"]}\n"
-                  f"Platforms: {tech["platforms"]}\n"
-                  f"Tactics: {tech["tactics"]}\n")    
+                    f"ID: {tech["external_id"]}\n"
+                    f"Platforms: {tech["platforms"]}\n"
+                    f"Tactics: {tech["tactics"]}\n")    
         found_keyword = False
         found_platform = False
         found_tactic = False
@@ -39,8 +32,7 @@ def searchTechniques(keyword, platform, tactic):
             
 def main():
     import backend.report as report
-    from report import getCollectionMetadata
-    metadata = getCollectionMetadata(objects)
+    metadata = report.getCollectionMetadata(objects)
     while True:
         print(f"\n{metadata["name"]} v{metadata["version"]} (modified: {metadata["modified"]})")
         print("1) Show technique by ID")

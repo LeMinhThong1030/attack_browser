@@ -1,18 +1,27 @@
-from tactic import getDisplayName, getTactics
-import technique
-from header import objects, isActive, OUT_FILE
+from backend.attackData import getDisplayName, exportTacticsJson, exportTechniquesJson
+from backend.__init__ import objects, isActive, OUT_FILE, ROOT_DIR
 import os
+import json
 import csv
 
 import matplotlib
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
 # Use raster (pixel) image (.png) by Anti-Grain Geometry
-matplotlib.use("Agg")
+
+
+techPath = os.path.join(ROOT_DIR, "data", "techniques.json")
+with open(techPath, "r", encoding="utf-8") as f:
+    techniques = json.load(f).get("techniques")
+
+tacPath = os.path.join(ROOT_DIR, "data", "tactics.json")
+with open(tacPath, "r", encoding="utf-8") as f:
+    tactics = json.load(f).get("tactics")
 
 # Get name, version and modified date of the collection
-def getCollectionMetadata() -> dict:
+def getCollectionMetadata(objects: list) -> dict:
     """Extract dataset name, version, and modified date from STIX objects."""
     for obj in objects:
         if obj.get("type") == "x-mitre-collection" and isActive(obj):
@@ -29,18 +38,18 @@ def formatSubtitle(metadata: dict) -> str:
 def buildTechniquesRows(techniques: list) -> list[dict]:
     # Normalize technique objects
     rows = []
-
+    
     # Extract field value for rows
     for tech in techniques:
         rows.append(
             {
-                "external_id": tech.external_id,
-                "name":  tech.name,
-                "summary": tech.summary,
-                "tactics": ", ".join(tech.tactics),
-                "platforms": "; ".join(tech.platforms),
-                "dataset_version": tech.modified,
-                "dataset_modified": tech.version,
+                "external_id": tech["external_id"],
+                "name":  tech["name"],
+                "summary": tech["summary"],
+                "tactics": ", ".join(tech["tactics"]),
+                "platforms": "; ".join(tech["platforms"]),
+                "dataset_version": tech["version"],
+                "dataset_modified": tech["modified"],
             }
         )
 
@@ -48,13 +57,11 @@ def buildTechniquesRows(techniques: list) -> list[dict]:
     rows.sort(key=lambda r: r["external_id"])
     return rows
 
-def exportTechniquesCSV(outPath=OUT_FILE) -> tuple[str, dict]:
+def exportTechniquesCSV(outPath=OUT_FILE) -> str:
 
     # Make new directory, if existed, override
     os.makedirs(outPath, exist_ok=True)
-    filePath = os.path.join(OUT_FILE, "techniquesReport.csv")
-
-    techniques = technique.getTechniques()
+    filePath = os.path.join(outPath, "techniquesReport.csv")
     rows = buildTechniquesRows(techniques)
 
     fieldnames = [
@@ -75,18 +82,16 @@ def exportTechniquesCSV(outPath=OUT_FILE) -> tuple[str, dict]:
     return filePath
 
 def plotTechniquesByTactic(outPath=OUT_FILE):
-    techniques = technique.getTechniques()
-    tactics = getTactics()
 
     # Order key by matrix ref
     tacticCounts = {}
     for tac in tactics:
-        if not tacticCounts.get(getDisplayName(tac.short_name)):
-            tacticCounts[getDisplayName(tac.short_name)] = 0
+        if not tacticCounts.get(getDisplayName(tac["short_name"])):
+            tacticCounts[getDisplayName(tac["short_name"])] = 0
 
     # Track count of the times a tactic appears
     for tech in techniques:
-        for tac in tech.tactics:
+        for tac in tech["tactics"]:
             tacticCounts[getDisplayName(tac)] += 1
 
     names = [key for key in tacticCounts]
@@ -112,7 +117,7 @@ def plotTechniquesByTactic(outPath=OUT_FILE):
     ax.set_xlabel("Number of Active Techniques")
     ax.set_title(
         "Active ATT&CK Techniques by Tactic\n" + 
-        formatSubtitle(getCollectionMetadata()),
+        formatSubtitle(getCollectionMetadata(objects)),
         fontsize=12,
         fontweight="bold",
         pad=10
@@ -147,14 +152,12 @@ def plotTechniquesByTactic(outPath=OUT_FILE):
     return out
 
 def plotTechniquesByPlatform(outPath=OUT_FILE):
-    techniques = technique.getTechniques()
-
     # Order key by matrix ref
     platformCounts = {}
 
     # Track the number of times a platform appears
     for tech in techniques:
-        for plat in tech.platforms:
+        for plat in tech["platforms"]:
             if not platformCounts.get(plat):
                 platformCounts[plat] = 0
             platformCounts[plat] += 1
@@ -181,8 +184,8 @@ def plotTechniquesByPlatform(outPath=OUT_FILE):
 
     ax.set_xlabel("Number of Active Techniques")
     ax.set_title(
-        "Active ATT&CK Techniques by Tactic\n" + 
-        formatSubtitle(getCollectionMetadata()),
+        "Active ATT&CK Techniques by Platform\n" + 
+        formatSubtitle(getCollectionMetadata(objects)),
         fontsize=12,
         fontweight="bold",
         pad=10
@@ -215,16 +218,14 @@ def plotTechniquesByPlatform(outPath=OUT_FILE):
     return out
 
 def plotMultitacticsTechniques(outPath=OUT_FILE):
-    techniques = technique.getTechniques()
-
     # Order key by matrix ref
     multitactics = {}
 
     # Track the number of times a platform appears
     for tech in techniques:
-        if not multitactics.get(len(tech.tactics)):
-            multitactics[len(tech.tactics)] = 0
-        multitactics[len(tech.tactics)] += 1
+        if not multitactics.get(len(tech["tactics"])):
+            multitactics[len(tech["tactics"])] = 0
+        multitactics[len(tech["tactics"])] += 1
 
 
     names = [f"{key} tactic" if key == 1 else f"{key} tactics" for key in multitactics]
@@ -248,7 +249,7 @@ def plotMultitacticsTechniques(outPath=OUT_FILE):
     ax.set_ylabel("Number of Active Techniques")
     ax.set_title(
         "Techniques by Number of Associated Tactics\n"
-        + formatSubtitle(getCollectionMetadata()),
+        + formatSubtitle(getCollectionMetadata(objects)),
         fontsize=12,
         fontweight="bold",
         pad=10,
@@ -283,55 +284,3 @@ def plotMultitacticsTechniques(outPath=OUT_FILE):
     fig.savefig(out, dpi=150)
     plt.close(fig)
     return out
-
-    # # Evenly spacing names on y axis
-    # y_pos = np.arange(len(names))
-
-    # WIDTH_INCHES = 10
-    # MIN_HEIGHT_INCHES = 5.5
-    # NAME_GAP_INCHES = 0.45
-
-    # heightInches = max(MIN_HEIGHT_INCHES, len(names) * NAME_GAP_INCHES)
-    # fig = plt.figure(figsize=(WIDTH_INCHES, heightInches))
-    # ax = fig.add_subplot(111) #nrows=1, ncols=1, index=1
-    # graphBars = ax.barh(y=y_pos, width=values, color="#2f855a", edgecolor="#1a365d", height=0.45)
-
-    # # Set up the graph
-    # ax.set_yticks(y_pos)
-    # ax.set_yticklabels(names)
-    # ax.invert_yaxis() # Invert the labels
-
-    # ax.set_xlabel("Number of Active Techniques")
-    # ax.set_title(
-    #     "Active ATT&CK Techniques by Tactic\n" + 
-    #     formatSubtitle(getCollectionMetadata()),
-    #     fontsize=12,
-    #     fontweight="bold",
-    #     pad=10
-    # )
-
-    # # Draw verticle x-axis line, set them in background
-    # ax.grid(axis="x", linestyle="-", alpha=0.5) # Draw faint (a=0.5) x-axis line
-    # ax.set_axisbelow(True) #Draw order (hidden behind graph_bars)
-
-    # # Align counts to their respective bar
-    # highest_val = values.max()
-    # for bar, val in zip(graphBars, values):
-    #     ax.text(
-    #         x=val + max(1, highest_val * 0.012), # Align to the right of the bar by some ammount,
-    #         y=bar.get_y() + bar.get_height() * 0.5, # Align to center of bar
-    #         s=str(val), # the count
-    #         verticalalignment="center",
-    #         fontsize=9
-    #         )
-
-    # # padding = 1.12
-    # # ax.set_xlim(0, highest_val * padding)
-    
-    # fig.tight_layout() # Set bounding box so the letters not go out of image edge
-
-    # # Output the graph png
-    # out = os.path.join(outPath, "techniques_by_tactic.png")
-    # fig.savefig(out, dpi=150)
-    # plt.close(fig)
-    # return out

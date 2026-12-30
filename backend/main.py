@@ -6,8 +6,12 @@ import json
 exportTechniquesJson()
 exportTacticsJson()
 techPath = os.path.join(ROOT_DIR, "data", "techniques.json")
+tacticPath = os.path.join(ROOT_DIR, "data", "tactics.json")
 with open(techPath, "r", encoding="utf-8") as f:
-    techniques = json.load(f).get("techniques")
+    techniques = json.load(f).get("techniques", [])
+
+with open(tacticPath, "r", encoding="utf-8") as f:
+    tactics = json.load(f).get("tactics", [])
 
 def searchTechniques(keyword, platform, tactic):
     found_keyword, found_platform, found_tactic = False, False, False
@@ -42,11 +46,11 @@ def main():
         choice = input("> ").strip()
 
         if choice == "1":
-            id = input("Enter the ID:  ").strip()
+            id = input("Enter the ID: ").strip().lower()
 
             found = False
             for tech in techniques:
-                if id in tech["external_id"]:
+                if id in tech["external_id"].lower():
                     found = True
                     print(f"ID: {tech["external_id"]}\nName: {tech["name"]}\nDescription: {tech["summary"]}\n")
             if not found:

@@ -1,0 +1,21 @@
+external_id,name,check_name,check_tactics,check_platforms,check_summary,check_version,status
+T1064,Scripting,True,True,True,True,True,PASS
+T1588.004,Digital Certificates,True,True,True,True,True,PASS
+T1036.002,Right-to-Left Override,True,True,True,True,True,PASS
+T1200,Hardware Additions,True,True,True,True,True,PASS
+T1057,Process Discovery,True,True,True,True,True,PASS
+T1566.004,Spearphishing Voice,True,True,True,True,True,PASS
+T1557.001,Name Resolution Poisoning and SMB Relay,True,True,True,True,True,PASS
+T1563.002,RDP Hijacking,True,True,True,True,True,PASS
+T1650,Acquire Access,True,True,True,True,True,PASS
+T1546.009,AppCert DLLs,True,True,True,True,True,PASS
+T1123,Audio Capture,True,True,True,True,True,PASS
+T1053.002,At,True,True,True,True,True,PASS
+T1565,Data Manipulation,True,True,True,True,True,PASS
+T1021.001,Remote Desktop Protocol,True,True,True,True,True,PASS
+T1547.001,Registry Run Keys / Startup Folder,True,True,True,True,True,PASS
+T1555.001,Keychain,True,True,True,True,True,PASS
+T1597,Search Closed Sources,True,True,True,True,True,PASS
+T1001.002,Steganography,True,True,True,True,True,PASS
+T1696.001,Automate CAPTCHA Completion,True,True,True,True,True,PASS
+T1556.007,Hybrid Identity,True,True,True,True,True,PASS

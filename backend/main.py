@@ -1,17 +1,19 @@
 from backend.attackData import exportTechniquesJson, exportTacticsJson
-from backend.__init__ import ROOT_DIR, objects
+from backend.header import ROOT_DIR, DATA_FILE
 import os
 import json
 
 exportTechniquesJson()
 exportTacticsJson()
-techPath = os.path.join(ROOT_DIR, "data", "techniques.json")
-tacticPath = os.path.join(ROOT_DIR, "data", "tactics.json")
-with open(techPath, "r", encoding="utf-8") as f:
+
+with open(os.path.join(ROOT_DIR, "data", "techniques.json"), mode="r", encoding="utf-8") as f:
     techniques = json.load(f).get("techniques", [])
 
-with open(tacticPath, "r", encoding="utf-8") as f:
+with open(os.path.join(ROOT_DIR, "data", "tactics.json"), mode="r", encoding="utf-8") as f:
     tactics = json.load(f).get("tactics", [])
+
+with open(DATA_FILE, mode="r", encoding="utf-8") as f:
+    objects = json.load(f).get("objects", [])
 
 def searchTechniques(keyword, platform, tactic):
     found_keyword, found_platform, found_tactic = False, False, False

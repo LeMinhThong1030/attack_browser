@@ -8,4 +8,4 @@ OUT_FILE = os.path.join(ROOT_DIR, "out")
 
 # Check if the data is revoked or deprecated.
 def isActive(obj: dict) -> bool:
-    return not obj.get("revoked", False) and not obj.get("deprecated", False)
+    return not obj.get("revoked", False) and not obj.get("deprecated", False) and not obj.get("x_mitre_deprecated", False)

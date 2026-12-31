@@ -1,5 +1,5 @@
 from backend.attackData import getDisplayName
-from backend.header import isActive, OUT_FILE, ROOT_DIR
+from backend.header import isActive, OUT_FILE, ROOT_DIR, objects
 import os
 import json
 import csv

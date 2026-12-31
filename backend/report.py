@@ -1,5 +1,5 @@
-from backend.attackData import getDisplayName, exportTacticsJson, exportTechniquesJson
-from backend.header import isActive, OUT_FILE, ROOT_DIR, DATA_FILE
+from backend.attackData import getDisplayName
+from backend.header import isActive, OUT_FILE, ROOT_DIR
 import os
 import json
 import csv
@@ -10,10 +10,6 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 # Use raster (pixel) image (.png) by Anti-Grain Geometry
-
-with open(DATA_FILE, mode="r", encoding="utf-8") as f:
-    objects = json.load(f).get("objects", [])
-
 techPath = os.path.join(ROOT_DIR, "data", "techniques.json")
 with open(techPath, "r", encoding="utf-8") as f:
     techniques = json.load(f).get("techniques")

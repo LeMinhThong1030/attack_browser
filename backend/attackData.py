@@ -1,12 +1,7 @@
-from backend.header import isActive, ROOT_DIR, DATA_FILE
+from backend.header import isActive, objects
 from dataclasses import dataclass, asdict, field
 import os
 import json
-
-outPath = os.path.join(ROOT_DIR, "data")
-
-with open(DATA_FILE, mode="r", encoding="utf-8") as f:
-    objects = json.load(f).get("objects", [])
 
 """Tactics"""
 

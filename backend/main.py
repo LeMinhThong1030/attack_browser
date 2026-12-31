@@ -1,5 +1,5 @@
 from backend.attackData import exportTechniquesJson, exportTacticsJson
-from backend.header import ROOT_DIR, DATA_FILE
+from backend.header import ROOT_DIR, objects
 import os
 import json
 
@@ -12,14 +12,11 @@ with open(os.path.join(ROOT_DIR, "data", "techniques.json"), mode="r", encoding=
 with open(os.path.join(ROOT_DIR, "data", "tactics.json"), mode="r", encoding="utf-8") as f:
     tactics = json.load(f).get("tactics", [])
 
-with open(DATA_FILE, mode="r", encoding="utf-8") as f:
-    objects = json.load(f).get("objects", [])
-
 def searchTechniques(keyword, platform, tactic):
     found_keyword, found_platform, found_tactic = False, False, False
     found_any = False
     for tech in techniques:
-        found_keyword = (not keyword) or (keyword.lower() in tech["name"].lower())
+        found_keyword = (not keyword) or ((keyword.lower() in tech["name"].lower()) and (len(keyword.lower()) > 3))
         found_platform = (not platform) or (platform in tech["platforms"])
         found_tactic = (not tactic) or (tactic in tech["tactics"])
         if found_keyword and found_platform and found_tactic:
@@ -75,15 +72,15 @@ def main():
                 "2. Technique by Tactics\n"
                 "3. Technique by Platforms\n" 
                 "4. Multi-tactics Techniques\n")
-            graph = int(input("> ").strip())
+            graph = (input("> ").strip())
 
-            if graph == 1:
+            if graph == "1":
                 report.exportTechniquesCSV()
-            elif graph == 2:
+            elif graph == "2":
                 report.plotTechniquesByTactic()
-            elif graph == 3:
+            elif graph == "3":
                 report.plotTechniquesByPlatform()
-            elif graph == 4:
+            elif graph == "4":
                 report.plotMultitacticsTechniques()
             else:
                 print("Please enter 1, 2, 3, or 4")

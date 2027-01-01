@@ -110,11 +110,6 @@ def make_summary(text: str) -> str:
         text = text[:start] + text[end:]
 
     return " ".join(text.split())
-
-#Separate parent id from sub id (from external id)
-def idSplit(id):
-    prefix, postfix = id.split('.', 1)
-    return zip(prefix, postfix)
     
 # Return a list of dictionary of technique
 def getTechniques():
@@ -129,8 +124,8 @@ def getTechniques():
             tech.id = obj.get("id")
             tech.external_id = obj.get("external_references")[0].get("external_id")
             tech.name = obj.get("name")
-            tech.summary = make_summary(obj.get("description"))
-            tech.tactics = [name["phase_name"] for name in obj.get("kill_chain_phases")]
+            tech.summary = make_summary(obj.get("description", None))
+            tech.tactics = [name["phase_name"] for name in obj.get("kill_chain_phases", [])]
             tech.platforms = obj.get("x_mitre_platforms", [])
 
             rel_type = sorted(rel_index.get(tech.id, ()))

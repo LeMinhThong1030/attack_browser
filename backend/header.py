@@ -4,6 +4,7 @@ import json
 ROOT_DIR = os.path.dirname(os.path.dirname(__file__))
 DATA_FILE = os.path.join(ROOT_DIR, "data", "enterprise-attack-20.1.json")
 
+os.makedirs(os.path.join(ROOT_DIR, "out"), exist_ok=True)
 OUT_FILE = os.path.join(ROOT_DIR, "out")
 
 with open(DATA_FILE, mode="r", encoding="utf-8") as f:

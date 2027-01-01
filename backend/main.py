@@ -1,4 +1,4 @@
-from backend.attackData import exportTechniquesJson, exportTacticsJson
+from backend.attackData import exportTechniquesJson, exportTacticsJson, getDisplayName
 from backend.header import ROOT_DIR, objects
 import math
 import os
@@ -14,7 +14,7 @@ with open(os.path.join(ROOT_DIR, "data", "tactics.json"), mode="r", encoding="ut
     tactics = json.load(f).get("tactics", [])
 
 def minQueryLength():
-    # Find the minimum length of each field to infinity.
+    # Set the minimum length of each field to infinity.
     minIdLength = math.inf
     minKeywordLength = math.inf
     minPlatformLength = math.inf
@@ -42,7 +42,7 @@ def searchTechniques(keyword, platform, tactic):
     for tech in techniques:
         found_keyword = (not keyword) or ((keyword.lower() in tech["name"].lower()) and (len(keyword.lower()) >= minKeywordLength))
         found_platform = (not platform) or (platform.lower() in [p.lower() for p in tech["platforms"]]) and len(platform) >= minPlatformLength
-        found_tactic = (not tactic) or (tactic.lower() in [t.lower() for t in tech["tactics"]]) and len(tactic) >= minTacticLength
+        found_tactic = (not tactic) or (tactic.lower() in [getDisplayName(t).lower() for t in tech["tactics"]]) and len(tactic) >= minTacticLength
         if found_keyword and found_platform and found_tactic:
             found_any = True
             print(f"\nName: {tech["name"]}\n"
@@ -99,13 +99,13 @@ def main():
             graph = (input("> ").strip())
 
             if graph == "1":
-                report.exportTechniquesCSV()
+                print(f"File saved to {report.exportTechniquesCSV()}")
             elif graph == "2":
-                report.plotTechniquesByTactic()
+                print(f"Plot saved to {report.plotTechniquesByTactic()}")
             elif graph == "3":
-                report.plotTechniquesByPlatform()
+                print(f"Plot saved to {report.plotTechniquesByPlatform()}")
             elif graph == "4":
-                report.plotMultitacticsTechniques()
+                print(f"Plot saved to {report.plotMultitacticsTechniques()}")
             else:
                 print("Please enter 1, 2, 3, or 4")
 

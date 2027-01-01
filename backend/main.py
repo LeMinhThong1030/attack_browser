@@ -17,8 +17,8 @@ def searchTechniques(keyword, platform, tactic):
     found_any = False
     for tech in techniques:
         found_keyword = (not keyword) or ((keyword.lower() in tech["name"].lower()) and (len(keyword.lower()) > 3))
-        found_platform = (not platform) or (platform in tech["platforms"])
-        found_tactic = (not tactic) or (tactic in tech["tactics"])
+        found_platform = (not platform) or (platform in tech["platforms"]) and len(platform) > 3
+        found_tactic = (not tactic) or (tactic in tech["tactics"]) and len(tactic) > 3
         if found_keyword and found_platform and found_tactic:
             found_any = True
             print(f"\nName: {tech["name"]}\n"
@@ -49,7 +49,7 @@ def main():
 
             found = False
             for tech in techniques:
-                if id in tech["external_id"].lower():
+                if id in tech["external_id"].lower() and len(id) > 3:
                     found = True
                     print(f"ID: {tech["external_id"]}\nName: {tech["name"]}\nDescription: {tech["summary"]}\n")
             if not found:

@@ -17,8 +17,8 @@ def searchTechniques(keyword, platform, tactic):
     found_any = False
     for tech in techniques:
         found_keyword = (not keyword) or ((keyword.lower() in tech["name"].lower()) and (len(keyword.lower()) > 3))
-        found_platform = (not platform) or (platform in tech["platforms"]) and len(platform) > 3
-        found_tactic = (not tactic) or (tactic in tech["tactics"]) and len(tactic) > 3
+        found_platform = (not platform) or (platform.lower() in [p.lower() for p in tech["platforms"]]) and len(platform) > 3
+        found_tactic = (not tactic) or (tactic.lower() in [t.lower() for t in tech["tactics"]]) and len(tactic) > 3
         if found_keyword and found_platform and found_tactic:
             found_any = True
             print(f"\nName: {tech["name"]}\n"

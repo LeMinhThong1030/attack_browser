@@ -1,4 +1,4 @@
-261217
+26/12/17 
 #1
     Add demo.py
         Add class Data
@@ -15,7 +15,7 @@
 
     *All attributes are accessible through their dictionary key.
 
-261218
+26/12/18
 #1
     Change attackData.py -> tactic.py
         add class Tactic to track each tactic objects instead of using a list of dictionary
@@ -40,5 +40,5 @@
     Finished command line browser.
 
 
-261220
+26/12/20
     Refactoring and update class structure to Dataclass

@@ -1,5 +1,6 @@
 from backend.attackData import exportTechniquesJson, exportTacticsJson
 from backend.header import ROOT_DIR, objects
+import math
 import os
 import json
 
@@ -12,13 +13,36 @@ with open(os.path.join(ROOT_DIR, "data", "techniques.json"), mode="r", encoding=
 with open(os.path.join(ROOT_DIR, "data", "tactics.json"), mode="r", encoding="utf-8") as f:
     tactics = json.load(f).get("tactics", [])
 
+def minQueryLength():
+    # Find the minimum length of each field to infinity.
+    minIdLength = math.inf
+    minKeywordLength = math.inf
+    minPlatformLength = math.inf
+    minTacticLength = math.inf
+
+    for technique in techniques:
+        # If min larger than the length of the field, update min to the length of the field.
+        if minIdLength > len(technique["external_id"]):
+            minIdLength = len(technique["external_id"])
+        if minKeywordLength > len(technique["name"]):
+            minKeywordLength = len(technique["name"])
+        for platform in technique["platforms"]:
+            if minPlatformLength > len(platform):
+                minPlatformLength = len(platform)
+        for tactic in technique["tactics"]:
+            if minTacticLength > len(tactic):
+                minTacticLength = len(tactic)
+
+    return (minIdLength, minKeywordLength, minPlatformLength, minTacticLength)
+
+minIdLength, minKeywordLength, minPlatformLength, minTacticLength = minQueryLength()
 def searchTechniques(keyword, platform, tactic):
     found_keyword, found_platform, found_tactic = False, False, False
     found_any = False
     for tech in techniques:
-        found_keyword = (not keyword) or ((keyword.lower() in tech["name"].lower()) and (len(keyword.lower()) > 3))
-        found_platform = (not platform) or (platform.lower() in [p.lower() for p in tech["platforms"]]) and len(platform) > 3
-        found_tactic = (not tactic) or (tactic.lower() in [t.lower() for t in tech["tactics"]]) and len(tactic) > 3
+        found_keyword = (not keyword) or ((keyword.lower() in tech["name"].lower()) and (len(keyword.lower()) >= minKeywordLength))
+        found_platform = (not platform) or (platform.lower() in [p.lower() for p in tech["platforms"]]) and len(platform) >= minPlatformLength
+        found_tactic = (not tactic) or (tactic.lower() in [t.lower() for t in tech["tactics"]]) and len(tactic) >= minTacticLength
         if found_keyword and found_platform and found_tactic:
             found_any = True
             print(f"\nName: {tech["name"]}\n"
@@ -49,7 +73,7 @@ def main():
 
             found = False
             for tech in techniques:
-                if id in tech["external_id"].lower() and len(id) > 3:
+                if id in tech["external_id"].lower() and len(id) >= minIdLength:
                     found = True
                     print(f"ID: {tech["external_id"]}\nName: {tech["name"]}\nDescription: {tech["summary"]}\n")
             if not found:

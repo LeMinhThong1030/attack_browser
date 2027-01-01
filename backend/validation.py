@@ -32,7 +32,7 @@ for tech in sample:
     check_summary = "(Citation:" not in tech["summary"]
     check_version = src_tech is not None and tech["version"] == src_tech.get("x_mitre_version")
 
-    tick = True if all(check_name, check_tactics, check_platforms, check_summary, check_version) else False
+    tick = True if all([check_name, check_tactics, check_platforms, check_summary, check_version]) else False
     if tick:
         passed += 1
 
@@ -44,7 +44,7 @@ for tech in sample:
         "check_platforms": check_platforms,
         "check_summary": check_summary,
         "check_version": check_version,
-        "status": "PASS" if passed else "FAIL",
+        "status": "PASS" if tick else "FAIL",
     })
 
 with open(os.path.join(OUT_FILE, "validation_20.csv"), "w", encoding="utf-8", newline="") as f:

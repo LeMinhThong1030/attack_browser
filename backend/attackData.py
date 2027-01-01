@@ -104,6 +104,8 @@ def buildRelationshipIndex(objects: list[dict]) -> dict[str, set[str]]:
 
 # Remove citation from description
 def make_summary(text: str) -> str:
+    if not text:
+        return "No description available."
     while "(Citation:" in text:
         start = text.index("(Citation:")
         end = text.index(")", start) + 1
@@ -124,7 +126,7 @@ def getTechniques():
             tech.id = obj.get("id")
             tech.external_id = obj.get("external_references")[0].get("external_id")
             tech.name = obj.get("name")
-            tech.summary = make_summary(obj.get("description", None))
+            tech.summary = make_summary(obj.get("description", ""))
             tech.tactics = [name["phase_name"] for name in obj.get("kill_chain_phases", [])]
             tech.platforms = obj.get("x_mitre_platforms", [])
 

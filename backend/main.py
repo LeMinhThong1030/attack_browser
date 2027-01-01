@@ -48,7 +48,7 @@ def searchTechniques(keyword, platform, tactic):
             print(f"\nName: {tech["name"]}\n"
                     f"ID: {tech["external_id"]}\n"
                     f"Platforms: {tech["platforms"]}\n"
-                    f"Tactics: {tech["tactics"]}\n")    
+                    f"Tactics: {[getDisplayName(t) for t in tech["tactics"]]}\n")    
         found_keyword = False
         found_platform = False
         found_tactic = False

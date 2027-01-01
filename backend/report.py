@@ -1,5 +1,5 @@
 from backend.attackData import getDisplayName
-from backend.header import isActive, OUT_FILE, ROOT_DIR
+from backend.header import isActive, OUT_FILE, ROOT_DIR, objects
 import os
 import json
 import csv
@@ -46,8 +46,8 @@ def buildTechniquesRows(techniques: list) -> list[dict]:
                 "summary": tech["summary"],
                 "tactics": ", ".join(tech["tactics"]),
                 "platforms": "; ".join(tech["platforms"]),
-                "dataset_version": tech["version"],
-                "dataset_modified": tech["modified"],
+                "version": tech["version"],
+                "modified": tech["modified"],
             }
         )
 
@@ -68,8 +68,8 @@ def exportTechniquesCSV(outPath=OUT_FILE) -> str:
         "summary",
         "tactics",
         "platforms",
-        "dataset_version",
-        "dataset_modified",
+        "version",
+        "modified",
     ]
 
     with open(filePath, mode="w", encoding="utf-8", newline="") as csvfile:

@@ -1,4 +1,4 @@
-from backend.header import isActive, ROOT_DIR, OUT_FILE, objects
+from backend.header import isActive, objects
 from dataclasses import dataclass, asdict, field
 import os
 import json
@@ -58,7 +58,7 @@ def getTactics():
     
     return tactics
 
-def exportTacticsJson(outPath=OUT_FILE):
+def exportTacticsJson(outPath=outPath):
     os.makedirs(outPath, exist_ok=True)
     filePath = os.path.join(outPath, "tactics.json")
     tactics = getTactics()
@@ -146,7 +146,7 @@ def getTechniques():
     # Return list of sorted technique objects
     return techniques
 
-def exportTechniquesJson(outPath=OUT_FILE):
+def exportTechniquesJson(outPath=outPath):
     os.makedirs(outPath, exist_ok=True)
     filePath = os.path.join(outPath, "techniques.json")
     techniques = getTechniques()

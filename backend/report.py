@@ -1,5 +1,5 @@
 from backend.attackData import getDisplayName
-from backend.header import isActive, OUT_FILE, ROOT_DIR, objects
+from backend.header import isActive, OUT_FILE, ROOT_DIR
 import os
 import json
 import csv
@@ -46,8 +46,8 @@ def buildTechniquesRows(techniques: list) -> list[dict]:
                 "summary": tech["summary"],
                 "tactics": ", ".join(tech["tactics"]),
                 "platforms": "; ".join(tech["platforms"]),
-                "dataset_version": getCollectionMetadata(objects)["version"],
-                "dataset_modified": getCollectionMetadata(objects)["modified"],
+                "dataset_version": tech["version"],
+                "dataset_modified": tech["modified"],
             }
         )
 

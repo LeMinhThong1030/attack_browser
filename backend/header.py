@@ -2,6 +2,8 @@ import os
 import json
 
 ROOT_DIR = os.path.dirname(os.path.dirname(__file__))
+
+os.makedirs(os.path.join(ROOT_DIR, "data"), exist_ok=True)
 DATA_FILE = os.path.join(ROOT_DIR, "data", "enterprise-attack-20.1.json")
 
 os.makedirs(os.path.join(ROOT_DIR, "out"), exist_ok=True)

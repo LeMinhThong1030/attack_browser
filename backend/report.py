@@ -277,7 +277,7 @@ def plotMultitacticsTechniques(outPath=OUT_FILE):
     ]
     ax.legend(handles=legend_handles, loc="upper right")
     fig.tight_layout()
-
+    
     out = os.path.join(outPath, "multitacticsTechniques.png")
     fig.savefig(out, dpi=150)
     plt.close(fig)

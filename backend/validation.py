@@ -11,20 +11,21 @@ filePath = os.path.join(ROOT_DIR, "data")
 with open(os.path.join(filePath, "techniques.json"), mode="r", encoding="utf-8") as f:
     techniques = json.load(f).get("techniques", [])
 
-sort_by_id = {}
+src_by_id = {}
 for obj in src_objects:
     if obj.get("type") == "attack-pattern" and isActive(obj):
         external_id = obj["external_references"][0]["external_id"]
-        sort_by_id[external_id] = obj
+        src_by_id[external_id] = obj
 
 random.seed(1)
-sample = random.sample(techniques, 20)
-
+tech_sample = random.sample(techniques, 20)
+              
 passed = 0
 rows = []
-for tech in sample:
+
+for tech in tech_sample:
     external_id = tech["external_id"]
-    src_tech = sort_by_id.get(external_id)
+    src_tech = src_by_id.get(external_id)
 
     check_name = src_tech is not None and tech["name"] == src_tech.get("name")
     check_tactics = src_tech is not None and sorted(tech["tactics"]) == sorted(p["phase_name"] for p in src_tech.get("kill_chain_phases", []))
@@ -47,6 +48,7 @@ for tech in sample:
         "status": "PASS" if tick else "FAIL",
     })
 
+    rows.sort(key=lambda r: r["external_id"])
 with open(os.path.join(OUT_FILE, "validation_20.csv"), "w", encoding="utf-8", newline="") as f:
     writer = csv.DictWriter(f, fieldnames=rows[0].keys())
     writer.writeheader()

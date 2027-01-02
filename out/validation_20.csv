@@ -1,21 +1,21 @@
 external_id,name,check_name,check_tactics,check_platforms,check_summary,check_version,status
-T1070.004,File Deletion,True,True,True,True,True,PASS
-T1590.004,Network Topology,True,True,True,True,True,PASS
-T1036.004,Masquerade Task or Service,True,True,True,True,True,PASS
-T1205.002,Socket Filters,True,True,True,True,True,PASS
-T1059.004,Unix Shell,True,True,True,True,True,PASS
-T1569.002,Service Execution,True,True,True,True,True,PASS
-T1559.002,Dynamic Data Exchange,True,True,True,True,True,PASS
-T1564.011,Ignore Process Interrupts,True,True,True,True,True,PASS
-T1671,Cloud Application Integration,True,True,True,True,True,PASS
-T1547.002,Authentication Package,True,True,True,True,True,PASS
-T1132.001,Standard Encoding,True,True,True,True,True,PASS
-T1053.007,Container Orchestration Job,True,True,True,True,True,PASS
-T1567.003,Exfiltration to Text Storage Sites,True,True,True,True,True,PASS
+T1001.002,Steganography,True,True,True,True,True,PASS
 T1021.001,Remote Desktop Protocol,True,True,True,True,True,PASS
+T1036.004,Masquerade Task or Service,True,True,True,True,True,PASS
+T1053.007,Container Orchestration Job,True,True,True,True,True,PASS
+T1059.004,Unix Shell,True,True,True,True,True,PASS
+T1070.004,File Deletion,True,True,True,True,True,PASS
+T1132.001,Standard Encoding,True,True,True,True,True,PASS
+T1205.002,Socket Filters,True,True,True,True,True,PASS
+T1213.006,Databases,True,True,True,True,True,PASS
+T1547.002,Authentication Package,True,True,True,True,True,PASS
 T1547.014,Active Setup,True,True,True,True,True,PASS
 T1556.006,Multi-Factor Authentication,True,True,True,True,True,PASS
-T1600.002,Disable Crypto Hardware,True,True,True,True,True,PASS
-T1001.002,Steganography,True,True,True,True,True,PASS
 T1558.004,AS-REP Roasting,True,True,True,True,True,PASS
-T1213.006,Databases,True,True,True,True,True,PASS
+T1559.002,Dynamic Data Exchange,True,True,True,True,True,PASS
+T1564.011,Ignore Process Interrupts,True,True,True,True,True,PASS
+T1567.003,Exfiltration to Text Storage Sites,True,True,True,True,True,PASS
+T1569.002,Service Execution,True,True,True,True,True,PASS
+T1590.004,Network Topology,True,True,True,True,True,PASS
+T1600.002,Disable Crypto Hardware,True,True,True,True,True,PASS
+T1671,Cloud Application Integration,True,True,True,True,True,PASS
